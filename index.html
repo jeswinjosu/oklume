@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Tintwork: build OKLCH brand palettes with harmony scoring, four generated themes, Display P3 support, contrast checks, CSS export and a live mock UI.">
+<meta name="description" content="OKlume: build OKLCH brand palettes with harmony scoring, four generated themes, Display P3 support, contrast checks, CSS export and a live mock UI.">
 <meta name="theme-color" content="#f5f6f8">
-<title>Tintwork</title>
+<title>OKlume</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
 /* Layout: a design-tool workbench — sticky toolbar, three stacked work sections (input → tokens → preview), neutral chrome so the user's colors carry the page. Accent hue follows the user's primary. */
 :root{
-  --f-display:"Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-body:"Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-display:"General Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-body:"General Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-mono:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --app-bg: oklch(97.4% 0.004 255);
@@ -139,16 +140,20 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .check input{accent-color:var(--acc);width:15px;height:15px;margin:0}
 
 /* ---------- Page ---------- */
-.wrap{max-width:1360px;margin:0 auto;padding-block:32px 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:64px}
+.wrap{max-width:1360px;margin:0 auto;padding-block:32px 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:96px}
 .sec{display:grid;gap:16px;scroll-margin-top:72px;min-width:0}
-.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.sec-kicker{display:flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
-.sec-kicker b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--ink);color:var(--app-bg);font-weight:500;letter-spacing:0}
-.sec-title{font-family:var(--f-display);font-size:clamp(23px,2.5vw,30px);font-weight:600;letter-spacing:-0.025em;line-height:1.15;margin-top:6px;text-wrap:balance}
-.sec-sub{color:var(--ink-2);max-width:64ch;margin-top:6px}
+.sec-head{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;margin-bottom:1em}
+.tip-wrap{position:relative;display:inline-flex}
+.tip-btn{width:22px;height:22px;flex:none;border-radius:50%;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);font-family:var(--f-body);font-weight:600;font-size:12px;line-height:1;display:grid;place-items:center;cursor:help;padding:0;transition:color .15s,border-color .15s}
+.tip-btn:hover,.tip-btn:focus-visible{color:var(--ink);border-color:var(--ink-3)}
+.tip{position:absolute;top:calc(100% + 10px);left:50%;transform:translate(-50%,4px);width:max-content;max-width:340px;background:var(--ink);color:var(--surface);font-size:12.5px;font-weight:400;line-height:1.5;letter-spacing:0;text-align:left;padding:10px 12px;border-radius:10px;box-shadow:var(--shadow-2);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s, transform .15s, visibility .15s;z-index:15}
+.tip::before{content:"";position:absolute;bottom:100%;left:50%;margin-left:-6px;border:6px solid transparent;border-bottom-color:var(--ink)}
+.tip-wrap:hover .tip,.tip-btn:focus + .tip{opacity:1;visibility:visible;transform:translate(-50%,0)}
+@media (max-width:640px){ .tip-wrap{position:static} .tip{left:0;right:0;margin-inline:auto;width:auto;max-width:none;transform:translateY(4px)} .tip::before{display:none} .tip-wrap:hover .tip,.tip-btn:focus + .tip{transform:none} }
+.sec-title{font-family:var(--f-display);font-size:clamp(24px,2.6vw,32px);font-weight:600;letter-spacing:-0.02em;line-height:1.15;margin:0 0 .2em;text-wrap:balance}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-1);padding:18px;min-width:0}
 .panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.panel-title{font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+.panel-title{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
 .hint{font-size:12.5px;color:var(--ink-3)}
 
 /* ---------- Section 1 ---------- */
@@ -313,6 +318,9 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .gswitch[aria-checked="true"] .gs-knob{transform:translateX(12px)}
 .gchip{font-family:var(--f-mono);font-size:10.5px;color:var(--ink-3);padding:3px 8px;border:1px solid var(--line);border-radius:99px;white-space:nowrap}
 @media (max-width:640px){ .gchip{display:none} .top-actions{gap:4px} .gswitch{padding:0 8px 0 6px} }
+@media (max-width:480px){ .cnt{display:none} .brand-name{font-size:17px} .topbar-in{gap:8px} .preset.empty{min-height:96px} }
+.brand{flex-shrink:1;min-width:0}
+.brand-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rng{-webkit-appearance:none;appearance:none;position:relative;z-index:2;display:block;width:100%;height:28px;margin:0;background:transparent;cursor:pointer}
 .rng::-webkit-slider-runnable-track{height:28px;background:transparent;border:0}
 .rng::-moz-range-track{height:28px;background:transparent;border:0}
@@ -330,6 +338,21 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .code-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--surface)}
 .code-head .grow{flex:1}
 .code-wrap{overflow:auto;max-height:520px;background:var(--surface-2)}
+.preset-save{display:flex;gap:8px;flex-wrap:wrap}
+.preset-name{height:34px;min-width:0;width:200px;max-width:100%;border-radius:9px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);padding:0 10px;font:inherit;font-size:13px}
+.preset-name:focus{outline:none;border-color:var(--acc)}
+.preset-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:1000px){ .preset-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:520px){ .preset-grid{grid-template-columns:1fr} }
+.preset{display:grid;gap:10px;align-content:start;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--surface);min-width:0}
+.preset.empty{border-style:dashed;background:transparent;color:var(--ink-3);place-content:center;justify-items:center;text-align:center;min-height:150px}
+.preset.builtin{background:var(--surface-2)}
+.preset-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.preset-title{font-weight:600;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.preset-meta{font-size:11.5px;color:var(--ink-3)}
+.preset-strip{display:grid;grid-template-columns:2fr 1fr 1fr repeat(4,1fr);height:36px;border-radius:9px;overflow:hidden;box-shadow:inset 0 0 0 1px oklch(0% 0 0 / .1)}
+.preset-acts{display:flex;gap:6px;flex-wrap:wrap}
+.preset-acts .danger{color:var(--bad)}
 .code{margin:0;padding:16px 18px;font-family:var(--f-mono);font-size:12.5px;line-height:1.7;color:var(--ink);tab-size:2;white-space:pre}
 .code .c{color:var(--ink-3)}
 .code .s{color:var(--acc);font-weight:500}
@@ -347,14 +370,14 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .mock-url{margin-left:10px;flex:1;max-width:340px;height:24px;border-radius:7px;background:var(--surface-2);font-family:var(--f-mono);font-size:11px;color:var(--ink-3);display:flex;align-items:center;padding:0 10px;overflow:hidden;white-space:nowrap}
 
 /* Mock UI: uses only generated tokens */
-.mock{container-type:inline-size;--card-hover-border:color-mix(in oklch, var(--primary-v1) 45%, var(--bg-2));--card-hover-shadow:color-mix(in oklch, var(--text) 22%, transparent)}
+.mock{container-type:inline-size;--card-hover-border:var(--bg-2);--card-hover-shadow:transparent}
 .m-page{background:var(--bg-dark);color:var(--text);padding:clamp(12px,3cqi,24px);display:grid;gap:12px;transition:background-color .3s,color .3s;font-family:var(--f-body);font-size:13.5px;line-height:1.5}
 .m-page *{transition:background-color .3s, color .3s, border-color .3s, fill .3s, stroke .3s}
 .m-card{background:var(--bg);border:1px solid var(--bg-2);border-radius:16px;padding:16px;min-width:0;transition:transform .2s ease, border-color .2s, box-shadow .2s, background-color .3s}
-.m-card:hover{transform:translateY(-2px);border-color:var(--card-hover-border);box-shadow:0 16px 32px -20px var(--card-hover-shadow)}
+.m-card:hover{transform:translateY(-2px);border-color:var(--card-hover-border);box-shadow:0 14px 28px -14px var(--card-hover-shadow)}
 .m-nav{display:flex;align-items:center;gap:16px;padding:10px 12px}
 .m-nav:hover{transform:none}
-.m-logo{display:flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:650;font-size:15px;letter-spacing:-0.01em}
+.m-logo{display:flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:600;font-size:15px;letter-spacing:-0.01em}
 .m-logo-mark{width:26px;height:26px;border-radius:8px;background:var(--primary-v1);color:var(--bg);display:grid;place-items:center}
 .m-links{display:flex;gap:16px;color:var(--text-muted);font-size:13px}
 .m-links span{cursor:pointer}
@@ -372,8 +395,8 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .m-btn-block{width:100%}
 .m-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:center;padding:clamp(16px,3.5cqi,32px)}
 .m-badge{display:inline-flex;align-items:center;gap:7px;padding:4px 10px 4px 6px;border-radius:99px;background:var(--primary-v2);color:var(--primary-v1);font-size:12px;font-weight:600}
-.m-badge i{width:16px;height:16px;border-radius:50%;background:var(--primary-v1);display:block;box-shadow:0 0 0 3px color-mix(in oklch, var(--primary-v1) 25%, transparent)}
-.m-h1{font-family:var(--f-display);font-weight:650;font-size:clamp(24px,5cqi,42px);line-height:1.05;letter-spacing:-0.03em;margin:14px 0 10px;text-wrap:balance}
+.m-badge i{width:8px;height:8px;border-radius:50%;background:var(--primary-v1);display:block;box-shadow:0 0 0 5px color-mix(in oklch, var(--primary-v1) 25%, transparent)}
+.m-h1{font-family:var(--f-display);font-weight:600;font-size:clamp(24px,5cqi,42px);line-height:1.05;letter-spacing:-0.03em;margin:14px 0 10px;text-wrap:balance}
 .m-h1 em{font-style:normal;color:var(--primary-v1)}
 .m-lead{color:var(--text-muted);max-width:44ch;font-size:14px}
 .m-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
@@ -393,7 +416,7 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .chip-p{background:var(--primary-v2);color:var(--primary-v1)}
 .chip-s{background:var(--secondary-v1);color:var(--secondary-v2)}
 .chip-t{background:var(--tertiary-v1);color:var(--tertiary-v2)}
-.m-val{font-family:var(--f-display);font-size:clamp(22px,3.4cqi,28px);font-weight:650;letter-spacing:-0.025em;margin-top:12px;font-variant-numeric:tabular-nums}
+.m-val{font-family:var(--f-display);font-size:clamp(22px,3.4cqi,28px);font-weight:600;letter-spacing:-0.025em;margin-top:12px;font-variant-numeric:tabular-nums}
 .m-delta{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--primary-v1);margin-left:8px;vertical-align:4px}
 .m-sub{color:var(--text-muted);font-size:12px}
 .m-spark{width:100%;height:56px;display:block;margin-top:10px}
@@ -430,7 +453,7 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .m-toggle[aria-pressed="true"]{background:var(--primary-v1)}
 .m-toggle[aria-pressed="true"]::after{transform:translateX(16px);background:var(--bg)}
 .m-row-btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-.m-price{font-family:var(--f-display);font-size:30px;font-weight:650;letter-spacing:-0.03em;margin-top:8px}
+.m-price{font-family:var(--f-display);font-size:30px;font-weight:600;letter-spacing:-0.03em;margin-top:8px}
 .m-price small{font-family:var(--f-body);font-size:13px;font-weight:500;color:var(--text-muted);letter-spacing:0}
 .m-checks{list-style:none;padding:0;margin:12px 0 14px;display:grid;gap:7px;font-size:13px}
 .m-checks li{display:flex;gap:8px;align-items:center}
@@ -455,7 +478,7 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .a-ring circle{fill:none;stroke-width:8}
 .a-ring .bgc{stroke:var(--surface-3)}
 .a-ring .fgc{stroke:currentColor;stroke-linecap:round;transition:stroke-dashoffset .4s}
-.a-ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-display);font-size:26px;font-weight:650;color:var(--ink);letter-spacing:-0.02em}
+.a-ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-display);font-size:26px;font-weight:600;color:var(--ink);letter-spacing:-0.02em}
 .a-grade{font-family:var(--f-display);font-size:19px;font-weight:600;letter-spacing:-0.015em}
 .a-std{display:grid;gap:8px}
 .a-std-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:12px;color:var(--ink-2)}
@@ -469,7 +492,7 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .ar{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px;border-radius:12px;border:1px solid var(--line)}
 .ar.warn{border-color:color-mix(in oklch, var(--warn) 45%, var(--line));background:var(--warn-soft)}
 .ar.fail{border-color:color-mix(in oklch, var(--bad) 45%, var(--line));background:var(--bad-soft)}
-.ar-sample{width:40px;height:40px;border-radius:9px;display:grid;place-items:center;font-family:var(--f-display);font-weight:650;font-size:16px;box-shadow:inset 0 0 0 1px oklch(0% 0 0 / .12)}
+.ar-sample{width:40px;height:40px;border-radius:9px;display:grid;place-items:center;font-family:var(--f-display);font-weight:600;font-size:16px;box-shadow:inset 0 0 0 1px oklch(0% 0 0 / .12)}
 .ar-sample i{width:16px;height:16px;border-radius:50%;display:block}
 .ar-main{min-width:0}
 .ar-label{font-size:12.5px;font-weight:500;line-height:1.3}
@@ -491,6 +514,13 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .modal-card h2{font-family:var(--f-display);font-size:22px;font-weight:600;letter-spacing:-0.02em}
 .modal-card p{color:var(--ink-2)}
 .why{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.svg-opts{display:grid;gap:10px}
+.svg-opt{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--surface);cursor:pointer;transition:border-color .15s,background-color .15s,box-shadow .15s}
+.svg-opt:hover{border-color:var(--acc);background:var(--surface-2)}
+.svg-opt:focus-visible{box-shadow:0 0 0 3px color-mix(in oklch, var(--acc) 30%, transparent)}
+.svg-opt b{display:block;font-size:14px;font-weight:600}
+.svg-opt small{display:block;font-size:12.5px;color:var(--ink-2);line-height:1.45;margin-top:2px}
+.svg-opt-sw{width:44px;height:44px;border-radius:10px;box-shadow:inset 0 0 0 1px oklch(0% 0 0 / .12)}
 .why li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
 .why li > span{width:28px;height:28px;border-radius:8px;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center;font-family:var(--f-mono);font-size:11px;font-weight:500}
 .why b{display:block;font-weight:600;font-size:13.5px}
@@ -511,11 +541,11 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stro
   <div class="topbar-in">
     <div class="brand">
       <span class="brand-mark" id="brandMark" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span class="brand-name">Tintwork</span>
+      <span class="brand-name">OKlume</span>
       <span class="brand-tag">OKLCH palette studio</span>
     </div>
     <nav class="nav" aria-label="Sections">
-      <a href="#brand">Colors</a><a href="#themes">Themes</a><a href="#access">Accessibility</a><a href="#exportSec">CSS</a>
+      <a href="#brand">Colors</a><a href="#themes">Themes</a><a href="#access">Contrast</a><a href="#exportSec">Export</a>
     </nav>
     <div class="top-actions">
       <div class="hist" role="group" aria-label="History">
@@ -533,11 +563,8 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stro
   <!-- SECTION 1 -->
   <section class="sec" id="brand">
     <div class="sec-head">
-      <div>
-        <div class="sec-kicker"><b>1</b>Brand input</div>
-        <h2 class="sec-title">Brand colors and harmony</h2>
-        <p class="sec-sub">Your primary color anchors everything. Add a secondary and tertiary, pick a color theory, then drag the dots on the wheel or apply a suggestion.</p>
-      </div>
+      <h2 class="sec-title" id="h-brand">Pick your brand colors</h2>
+      <span class="tip-wrap"><button class="tip-btn" type="button" aria-label="About Pick your brand colors" aria-describedby="tip-brand">?</button><span class="tip" role="tooltip" id="tip-brand">Your primary color anchors everything. Add a secondary and tertiary, pick a color theory, then drag the dots on the wheel or apply a suggestion.</span></span>
     </div>
     <div class="s1-grid">
       <div class="panel">
@@ -572,11 +599,8 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stro
   <!-- SECTION 2 -->
   <section class="sec" id="themes">
     <div class="sec-head">
-      <div>
-        <div class="sec-kicker"><b>2</b>Theme palettes and live preview</div>
-        <h2 class="sec-title">Tune four OKLCH themes against a live interface</h2>
-        <p class="sec-sub">Lightness follows the spec for each token. Chroma is capped at the edge of the active gamut: Display P3 by default, or sRGB when "sRGB only" is on. Select a token on the left and move its sliders; the mock UI on the right updates as you go.</p>
-      </div>
+      <h2 class="sec-title" id="h-themes">Themes and Tuning</h2>
+      <span class="tip-wrap"><button class="tip-btn" type="button" aria-label="About Themes and Tuning" aria-describedby="tip-themes">?</button><span class="tip" role="tooltip" id="tip-themes">Lightness follows a fixed rule for each token, and chroma is capped at the edge of the active gamut (Display P3, or sRGB when “sRGB only” is on). Select a token on the left and move its sliders; the mock UI on the right updates as you go.</span></span>
     </div>
     <div class="theme-tabs" id="themeTabs" role="tablist" aria-label="Theme"></div>
     <div class="work-grid">
@@ -593,7 +617,7 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stro
           </div>
         </div>
       <div class="mock-shell" id="mockShell">
-        <div class="mock-chrome" aria-hidden="true"><i></i><i></i><i></i><span class="mock-url">app.fieldline.io/overview</span></div>
+        <div class="mock-chrome"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span class="mock-url"><a href="https://jeswinjosu.com" style="text-decoration:none;color:var(--ink-3)">jeswinjosu.com</a></span></div>
         <div class="mock" id="mock">
           <div class="m-page">
             <div class="m-card m-nav">
@@ -734,11 +758,8 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stro
   <!-- SECTION 3 -->
   <section class="sec" id="access">
     <div class="sec-head">
-      <div>
-        <div class="sec-kicker"><b>3</b>Accessibility</div>
-        <h2 class="sec-title">Contrast checks for every pairing</h2>
-        <p class="sec-sub">Each text, button and accent pairing in the mock UI is checked against WCAG 2.2 and APCA. Failing pairs come with a one-click fix.</p>
-      </div>
+      <h2 class="sec-title" id="h-access">Contrast scores</h2>
+      <span class="tip-wrap"><button class="tip-btn" type="button" aria-label="About Contrast scores" aria-describedby="tip-access">?</button><span class="tip" role="tooltip" id="tip-access">Each text, button and accent pairing in the mock UI is checked against WCAG 2.2 and APCA. Failing pairs come with a one-click fix.</span></span>
     </div>
     <div class="panel a11y" id="a11y" aria-label="Accessibility results"></div>
   </section>
@@ -746,11 +767,8 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stro
   <!-- SECTION 4 -->
   <section class="sec" id="exportSec">
     <div class="sec-head">
-      <div>
-        <div class="sec-kicker"><b>4</b>CSS export</div>
-        <h2 class="sec-title">Copy your tokens</h2>
-        <p class="sec-sub">Colors beyond sRGB use their Display P3 value directly, with an sRGB fallback for screens that can't show P3.</p>
-      </div>
+      <h2 class="sec-title" id="h-export">Copy or Save</h2>
+      <span class="tip-wrap"><button class="tip-btn" type="button" aria-label="About Copy or Save" aria-describedby="tip-export">?</button><span class="tip" role="tooltip" id="tip-export">Copy the tokens as CSS, download them as an editable SVG, or save the palette as a preset in this browser. Colors beyond sRGB use their Display P3 value with an sRGB fallback.</span></span>
     </div>
     <div class="panel code-panel" id="export">
       <div class="code-head">
@@ -764,8 +782,19 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stro
         </div>
         <label class="check"><input type="checkbox" id="hoverTok"> Hover tokens</label>
         <button class="btn btn-acc" id="copyCss"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9"/></svg><span id="copyLbl">Copy CSS</span></button>
+        <button class="btn" id="dlSvg"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 19h14"/></svg>Download SVG</button>
       </div>
       <div class="code-wrap"><pre class="code" id="cssCode" tabindex="0"></pre></div>
+    </div>
+    <div class="panel" id="presets">
+      <div class="panel-head">
+        <div><h3 class="panel-title">Presets</h3><p class="hint" id="presetHint">Save up to 3 palettes. They are kept in this browser only.</p></div>
+        <form class="preset-save" id="presetForm" autocomplete="off">
+          <input class="preset-name" id="presetName" maxlength="40" placeholder="Preset name" aria-label="Preset name">
+          <button class="btn btn-acc" type="submit"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4"/><path d="M8 20v-6h8v6"/></svg>Save current palette</button>
+        </form>
+      </div>
+      <div class="preset-grid" id="presetGrid"></div>
     </div>
   </section>
 
@@ -780,12 +809,25 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stro
     <p>OKLCH describes a color with three numbers you can reason about: <b>L</b>ightness (how light it looks), <b>C</b>hroma (how colorful it is) and <b>H</b>ue (its angle on the color wheel).</p>
     <ul class="why">
       <li><span>L</span><div><b>Lightness matches your eyes</b><p>In HSL, yellow and blue at 50% lightness look nothing alike. In OKLCH, 50% looks equally light for every hue.</p></div></li>
-      <li><span>=</span><div><b>One rule works for every brand color</b><p>That is why this app can set every --primary-v1 to 65% and still predict its contrast against the background.</p></div></li>
+      <li><span>=</span><div><b>One rule works for every brand color</b><p>That is why this app can set every --primary-v1 to 80% and still predict its contrast against the background.</p></div></li>
       <li><span>Δ</span><div><b>Change one thing at a time</b><p>Rotate the hue without the color getting darker, or lower chroma without it turning muddy.</p></div></li>
       <li><span>C</span><div><b>Honest about screens</b><p>Chroma shows how close a color sits to the edge of what a display can show, and oklch() can reach wider P3 colors on modern screens.</p></div></li>
     </ul>
     <div class="compare" id="compareDemo"></div>
     <p class="hint">oklch() works in all current major browsers. Use the HSL or HEX export for older tools.</p>
+  </div>
+</div>
+<div class="modal" id="svgModal" hidden role="dialog" aria-modal="true" aria-labelledby="svgTitle">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <h2 id="svgTitle">Download SVG</h2>
+      <button class="btn icon-btn btn-ghost" id="svgClose" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <p>Pick how the color tiles are filled. Token names, values and notes are the same in both files.</p>
+    <div class="svg-opts">
+      <button class="svg-opt" data-svgfmt="oklch" id="svgOklch"><span class="svg-opt-sw" id="svgSwOk"></span><span><b>Download in OKLCH</b><small>Tiles use oklch() colors, including Display P3. Best for browsers and code. Most design apps can’t read it yet.</small></span></button>
+      <button class="svg-opt" data-svgfmt="hex"><span class="svg-opt-sw" id="svgSwHex"></span><span><b>Download in HEX</b><small>Tiles use sRGB hex colors (P3 colors use their fallback). Opens correctly in Figma, Illustrator, Sketch and Inkscape.</small></span></button>
+    </div>
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -919,9 +961,17 @@ const THEMES = {
 const THEME_KEYS = Object.keys(THEMES);
 const TOKENS = ['bg-dark', 'bg', 'bg-2', 'text', 'text-muted', 'primary-v1', 'primary-v2', 'secondary-v1', 'secondary-v2', 'tertiary-v1', 'tertiary-v2'];
 const NEUTRAL = ['bg-dark', 'bg', 'bg-2', 'text', 'text-muted'];
-const DARK_L = { 'bg-dark': 0, 'bg': 5, 'bg-2': 10, 'text': 95, 'text-muted': 70, 'primary-v1': 65, 'primary-v2': 10, 'secondary-v1': 10, 'secondary-v2': 50, 'tertiary-v1': 10, 'tertiary-v2': 50 };
-const LIGHT_L = { 'bg-dark': 94, 'bg': 98, 'bg-2': 90, 'text': 5, 'text-muted': 30, 'primary-v1': 35, 'primary-v2': 90, 'secondary-v1': 90, 'secondary-v2': 50, 'tertiary-v1': 90, 'tertiary-v2': 50 };
-const THEME_L = { black: { ...DARK_L, 'bg': 14 }, white: LIGHT_L, darkColored: { ...DARK_L, 'bg': 10 }, lightColored: LIGHT_L };
+const DARK_L = { 'bg-dark': 14, 'bg': 16, 'bg-2': 24, 'text': 95, 'text-muted': 70, 'primary-v1': 80, 'primary-v2': 20, 'secondary-v1': 20, 'secondary-v2': 65, 'tertiary-v1': 20, 'tertiary-v2': 65 };
+const LIGHT_L = { 'bg-dark': 95, 'bg': 98, 'bg-2': 90, 'text': 5, 'text-muted': 30, 'primary-v1': 52, 'primary-v2': 96, 'secondary-v1': 96, 'secondary-v2': 67, 'tertiary-v1': 96, 'tertiary-v2': 67 };
+const THEME_L = { black: DARK_L, white: LIGHT_L, darkColored: DARK_L, lightColored: LIGHT_L };
+// Tuned values shipped with the default palette (Primary #00ff9d): [L%, C, H]
+const DEFAULT_PRIMARY = '#00ff9d';
+const DEFAULT_TOKENS = {
+  black:        { 'bg-dark': [14, 0, 0], 'bg': [16, 0, 0], 'bg-2': [24, 0, 0], 'text': [95, 0, 0], 'text-muted': [70, 0, 0], 'primary-v1': [80, 0.212, 149], 'primary-v2': [20, 0.080, 146] },
+  white:        { 'bg-dark': [95, 0, 0], 'bg': [98, 0, 0], 'bg-2': [90, 0, 0], 'text': [5, 0, 0], 'text-muted': [30, 0, 0], 'primary-v1': [52, 0.188, 149], 'primary-v2': [96, 0.067, 156.9] },
+  darkColored:  { 'bg-dark': [14, 0.040, 156.9], 'bg': [16, 0.040, 156.9], 'bg-2': [24, 0.040, 156.9], 'text': [95, 0.087, 156.9], 'text-muted': [70, 0.210, 156.9], 'primary-v1': [80, 0.263, 156.9], 'primary-v2': [20, 0.066, 156.9] },
+  lightColored: { 'bg-dark': [95, 0.040, 156.9], 'bg': [98, 0, 0], 'bg-2': [90, 0.040, 156.9], 'text': [5, 0.017, 156.9], 'text-muted': [30, 0.098, 156.9], 'primary-v1': [52, 0.194, 156.9], 'primary-v2': [96, 0.068, 156.9] }
+};
 const GROUPS = [
   { name: 'Surfaces', note: 'page, cards, raised', tokens: ['bg-dark', 'bg', 'bg-2'] },
   { name: 'Text', note: 'headings, body, secondary copy', tokens: ['text', 'text-muted'] },
@@ -952,11 +1002,12 @@ const REQ = { text: 4.5, ui: 3 };
 /* ================= State ================= */
 const emptyOverrides = () => ({ black: {}, white: {}, darkColored: {}, lightColored: {} });
 function defaultCore() {
-  return { primary: '#0e9f8e', secondary: null, tertiary: null, theory: 'split', overrides: emptyOverrides() };
+  return { primary: DEFAULT_PRIMARY, secondary: null, tertiary: null, theory: 'analogous', overrides: emptyOverrides() };
 }
 let state = defaultCore();
-const ui = { gamut: 'p3', theme: 'darkColored', token: 'primary-v1', fmt: 'oklch', scope: 'all', hover: false, device: 'desktop', lock: false, chart: '7' };
-const STORE = 'tintwork.v2';
+const ui = { gamut: 'p3', theme: 'black', token: 'primary-v1', fmt: 'oklch', scope: 'all', hover: false, device: 'desktop', lock: false, chart: '7' };
+const STORE = 'oklume.v2';
+let loaded = false;
 try {
   const raw = localStorage.getItem(STORE);
   if (raw) {
@@ -967,25 +1018,39 @@ try {
       if (s.ui) for (const k of ['theme', 'fmt', 'scope', 'device', 'gamut']) if (s.ui[k]) ui[k] = s.ui[k];
       if (!THEMES[ui.theme]) ui.theme = 'darkColored';
       if (!THEORIES[state.theory]) state.theory = 'split';
+      loaded = true;
     }
   }
 } catch (e) { /* storage unavailable */ }
+// Store a tuned value only where it differs from what the formula already gives
+function defaultOverrides() {
+  const out = emptyOverrides();
+  for (const tk of THEME_KEYS) for (const [tok, [L, C, H]] of Object.entries(DEFAULT_TOKENS[tk])) {
+    const b = tokenBase(tk, tok), g = mk(b.L, b.C, b.H);
+    const same = Math.abs(g.L * 100 - L) < 0.05 && Math.abs(g.Ce - C) < 0.0005 && (C < 0.0005 || Math.abs(g.H - H) < 0.05);
+    if (!same) out[tk][tok] = { L: L / 100, C, H, sig: b.sig };
+  }
+  return out;
+}
+function builtinCore() { const keep = state, c = defaultCore(); state = c; c.overrides = defaultOverrides(); state = keep; return c; }
+if (!loaded) state = builtinCore();
 function save() { try { localStorage.setItem(STORE, JSON.stringify({ core: state, ui: { theme: ui.theme, fmt: ui.fmt, scope: ui.scope, device: ui.device, gamut: ui.gamut } })); } catch (e) { } }
 
-/* History: max 3 steps each way */
+/* History: up to 20 steps each way */
+const HIST_MAX = 20;
 let past = [], future = [], pending = null;
 const snap = () => JSON.stringify(state);
 function beginEdit() { if (pending === null) pending = snap(); }
 function endEdit() {
   if (pending === null) return;
   const now = snap();
-  if (now !== pending) { past.push(pending); if (past.length > 3) past.shift(); future = []; }
+  if (now !== pending) { past.push(pending); if (past.length > HIST_MAX) past.shift(); future = []; }
   pending = null; renderHistory(); save();
 }
 function commit(fn) { beginEdit(); fn(); endEdit(); renderAll(); }
 function restore(s) { state = JSON.parse(s); }
-function undo() { if (pending !== null) endEdit(); if (!past.length) return; future.push(snap()); if (future.length > 3) future.shift(); restore(past.pop()); renderAll(); save(); toast('Undone'); }
-function redo() { if (pending !== null) endEdit(); if (!future.length) return; past.push(snap()); if (past.length > 3) past.shift(); restore(future.pop()); renderAll(); save(); toast('Redone'); }
+function undo() { if (pending !== null) endEdit(); if (!past.length) return; future.push(snap()); if (future.length > HIST_MAX) future.shift(); restore(past.pop()); renderAll(); save(); toast('Undone'); }
+function redo() { if (pending !== null) endEdit(); if (!future.length) return; past.push(snap()); if (past.length > HIST_MAX) past.shift(); restore(future.pop()); renderAll(); save(); toast('Redone'); }
 function renderHistory() {
   $('#undoBtn').disabled = !past.length; $('#redoBtn').disabled = !future.length;
   $('#undoCnt').textContent = past.length; $('#redoCnt').textContent = future.length;
@@ -1022,7 +1087,10 @@ function buildPalette(tk) {
   const sDir = t['text'].L > btn2.L ? 1 : -1;
   let btn2Hover = shiftL(btn2, 0.05 * sDir);
   if (contrastO(btn2Hover, t['text']) < 4.5) btn2Hover = shiftL(btn2, -0.05 * sDir);
-  return { t, btn2Key, btn2, primaryHover, btn2Hover };
+  // Mock card hover: border is --bg-2 moved 10 points of lightness away from the page, shadow is --primary-v2 at 90%
+  const cardBorder = shiftL(t['bg-2'], THEMES[tk].dark ? 0.10 : -0.10);
+  const cardShadow = { ...t['primary-v2'], alpha: 0.9 };
+  return { t, btn2Key, btn2, primaryHover, btn2Hover, cardBorder, cardShadow };
 }
 const getCol = (pal, k) => k === '@btn2' ? pal.btn2 : k === '@primary-hover' ? pal.primaryHover : k === '@btn2-hover' ? pal.btn2Hover : pal.t[k];
 const keyOf = (pal, k) => k === '@btn2' ? pal.btn2Key : k;
@@ -1154,7 +1222,7 @@ function renderAll() {
   $('#gamutChip').title = DISPLAY_P3 ? 'Your display can show Display P3 colors' : 'Your display shows sRGB; P3 colors are previewed with their fallbacks';
   THEME_KEYS.forEach(k => { PAL[k] = buildPalette(k); EV[k] = evalTheme(k, PAL[k]); });
   renderChrome(); renderTheory(); renderSlots(); renderWheel(); renderHarmony(); renderSuggestions();
-  renderThemeTabs(); renderTokens(); renderEditor(); renderCSS(); renderMock(); renderA11y(); renderHistory();
+  renderThemeTabs(); renderTokens(); renderEditor(); renderCSS(); renderMock(); renderA11y(); renderHistory(); renderPresets();
 }
 
 function renderChrome() {
@@ -1347,13 +1415,13 @@ function renderTokens() {
   const tk = ui.theme, pal = PAL[tk];
   const edits = TOKENS.filter(t => pal.t[t].edited).length;
   setHTML($('#tokenPanel'), `<div class="panel-head"><h3 class="panel-title">${THEMES[tk].name} theme tokens</h3>
-      ${edits ? `<button class="btn btn-sm" data-act="reset-theme" data-fk="rt">${icon.reset}Reset ${edits} edit${edits > 1 ? 's' : ''}</button>` : `<span class="hint">${THEMES[tk].colored ? 'Surfaces and text tinted by Primary' : 'Surfaces and text at zero chroma'}</span>`}</div>
+      ${edits ? `<button class="btn btn-sm" data-act="reset-theme" data-fk="rt">${icon.reset}Reset ${edits} tuned value${edits > 1 ? 's' : ''}</button>` : `<span class="hint">${THEMES[tk].colored ? 'Surfaces and text tinted by Primary' : 'Surfaces and text at zero chroma'}</span>`}</div>
     <div class="tok-groups">${GROUPS.map(g => `<div><div class="tok-group-lbl">${g.name}<span>${g.note}</span></div><div class="tok-grid">${g.tokens.map(tok => { const c = pal.t[tok];
       return `<button class="tok" data-tok="${tok}" data-fk="tok-${tok}" aria-pressed="${ui.token === tok}" aria-label="Edit --${tok}, ${c.ok}">
         <span class="tok-sw" style="background:${c.css}"></span>
         <span class="tok-info"><span class="tok-name">--${tok}${c.wide ? ' <span class="p3b" title="Beyond sRGB">P3</span>' : ''}</span><span class="tok-val">${c.ok}</span><span class="tok-use">${c.fallback ? 'Not set · neutral fallback' : USAGE[tok]}</span></span>
         ${c.edited ? '<span class="tok-flag" title="Edited"></span>' : c.fallback ? '<span class="tok-flag neutral" title="Neutral fallback"></span>' : ''}</button>`; }).join('')}</div></div>`).join('')}</div>
-    <div class="legend-row"><span><i style="background:var(--acc)"></i>Edited with sliders</span><span><i style="border:1.5px solid var(--ink-3)"></i>Slot not set, neutral fallback</span><span><span class="p3b">P3</span> Beyond sRGB, has a fallback</span><span>${gamutStatus(tk)}</span></div>`);
+    <div class="legend-row"><span><i style="background:var(--acc)"></i>Tuned value, differs from the formula</span><span><i style="border:1.5px solid var(--ink-3)"></i>Slot not set, neutral fallback</span><span><span class="p3b">P3</span> Beyond sRGB, has a fallback</span><span>${gamutStatus(tk)}</span></div>`);
 }
 
 /* Editor */
@@ -1422,7 +1490,7 @@ function renderEditor() {
   Hrow.querySelector('[data-r=bg]').style.background = HUE_GRAD;
   Hrow.querySelector('[data-r=note]').innerHTML = c.Ce < 0.002 ? 'At zero chroma, hue has no visible effect. Raise chroma to tint this token.' : `Hue ${r1(c.H)}°${c.src ? ' · ' + fmtOff(signedOff(c.H, okOf(state[c.src]).H)) + ' from ' + SLOT_SHORT[c.src] : ''}`;
   const b = c.base;
-  el.querySelector('[data-r=src]').innerHTML = (c.src ? `Derived from <b>${SLOT_SHORT[c.src]}</b> <span class="mono">${state[c.src]}</span>` : `Hue and chroma set to zero${c.fallback ? ` because ${SLOT_SHORT[tok.split('-')[0]]} isn't set` : ' for this theme'}`) + ` · spec lightness ${fmtL(b.L)}` + (c.edited ? ' · <b>edited</b>' : '') + '. Edits apply to this theme only and reset if the source color changes.';
+  el.querySelector('[data-r=src]').innerHTML = (c.src ? `Derived from <b>${SLOT_SHORT[c.src]}</b> <span class="mono">${state[c.src]}</span>` : `Hue and chroma set to zero${c.fallback ? ` because ${SLOT_SHORT[tok.split('-')[0]]} isn't set` : ' for this theme'}`) + ` · spec lightness ${fmtL(b.L)}` + (c.edited ? ' · <b>tuned</b>' : '') + '. Tuned values apply to this theme only and reset if the source color changes.';
 }
 function setOverride(tk, tok, v) { const b = tokenBase(tk, tok); state.overrides[tk][tok] = { L: clamp(v.L, 0, 1), C: clamp(v.C, 0, 0.4), H: norm360(v.H), sig: b.sig }; }
 function bindEditor() {
@@ -1446,12 +1514,15 @@ function bindEditor() {
 
 /* CSS export */
 // Colors beyond sRGB are written with their P3 value; sRGB fallbacks follow in @media / @supports blocks
-const baseVal = c => ui.fmt === 'hex' ? c.hex : ui.fmt === 'hsl' ? hslStr(c.rgb) : c.okS;
-const wideVal = c => ui.fmt === 'oklch' ? c.ok : c.p3Str;
+const aStr = (str, a) => str.replace(/\)$/, ` / ${a})`);
+const hexA = (hex, a) => hex + Math.round(a * 255).toString(16).padStart(2, '0');
+const hslA = (rgb, a) => { const [h, s, l] = rgbHsl(rgb); return `hsla(${r1(h)}, ${r1(s)}%, ${r1(l)}%, ${a})`; };
+const baseVal = c => { const a = c.alpha; if (ui.fmt === 'hex') return a ? hexA(c.hex, a) : c.hex; if (ui.fmt === 'hsl') return a ? hslA(c.rgb, a) : hslStr(c.rgb); return a ? aStr(c.okS, a) : c.okS; };
+const wideVal = c => { const v = ui.fmt === 'oklch' ? c.ok : c.p3Str; return c.alpha ? aStr(v, c.alpha) : v; };
 function cssItems(k) {
   const pal = PAL[k], arr = [];
   GROUPS.forEach(g => { arr.push({ group: g.name }); g.tokens.forEach(t => arr.push({ name: t, c: pal.t[t] })); });
-  if (ui.hover) { arr.push({ group: 'Derived hover states' }); arr.push({ name: 'primary-hover', c: pal.primaryHover }, { name: 'secondary-hover', c: pal.btn2Hover }); }
+  if (ui.hover) { arr.push({ group: 'Derived hover states' }); arr.push({ name: 'primary-hover', c: pal.primaryHover }, { name: 'secondary-hover', c: pal.btn2Hover }, { name: 'card-hover-border', c: pal.cardBorder }, { name: 'card-hover-shadow', c: pal.cardShadow }); }
   return arr;
 }
 function buildCSS() {
@@ -1461,7 +1532,7 @@ function buildCSS() {
   const p3on = gam() === 'p3';
   const wide = keys.map(k => ({ k, list: cssItems(k).filter(x => x.c && x.c.wide) })).filter(x => x.list.length);
   const F = ui.fmt.toUpperCase();
-  cm(`/* Tintwork · ${F} tokens`);
+  cm(`/* OKlume · ${F} tokens`);
   cm(`   Primary ${state.primary}${state.secondary ? ' · Secondary ' + state.secondary : ''}${state.tertiary ? ' · Tertiary ' + state.tertiary : ''}`);
   cm(`   Theory: ${THEORIES[state.theory].name}`);
   const nWide = wide.reduce((n, w) => n + w.list.length, 0);
@@ -1539,6 +1610,7 @@ function renderMock() {
   const pal = PAL[ui.theme], m = $('#mock');
   TOKENS.forEach(t => m.style.setProperty('--' + t, pal.t[t].css));
   m.style.setProperty('--btn2-bg', pal.btn2.css); m.style.setProperty('--btn2-hover', pal.btn2Hover.css); m.style.setProperty('--primary-hover', pal.primaryHover.css);
+  m.style.setProperty('--card-hover-border', pal.cardBorder.css); m.style.setProperty('--card-hover-shadow', aStr(pal.cardShadow.css, pal.cardShadow.alpha));
   $('#mockShell').classList.toggle('is-mobile', ui.device === 'mobile');
   $$('#deviceSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === ui.device));
 }
@@ -1586,6 +1658,129 @@ function copyText(text, label) {
   };
   try { navigator.clipboard.writeText(text).then(() => toast(label), fallback); } catch (e) { fallback(); }
 }
+/* ================= Presets (this browser only) ================= */
+const PRESET_KEY = 'oklume.presets';
+let presets = [null, null, null], presetStore = true, armedDelete = null, armT;
+function cloneCore(c) { const o = JSON.parse(JSON.stringify(c)); o.overrides = Object.assign(emptyOverrides(), o.overrides || {}); return o; }
+try {
+  const raw = localStorage.getItem(PRESET_KEY);
+  if (raw) { const a = JSON.parse(raw); if (Array.isArray(a)) presets = [0, 1, 2].map(i => a[i] && normHex(a[i].core && a[i].core.primary) ? a[i] : null); }
+} catch (e) { presetStore = false; }
+function savePresets() { try { localStorage.setItem(PRESET_KEY, JSON.stringify(presets)); presetStore = true; } catch (e) { presetStore = false; } }
+function bgsOf(core) { const keep = state; state = cloneCore(core); const out = THEME_KEYS.map(k => resolveTok(k, 'bg').css); state = keep; return out; }
+const sameCore = (a, b) => JSON.stringify(cloneCore(a)) === JSON.stringify(cloneCore(b));
+let BUILTIN = null;
+function presetCard(p, i) {
+  const builtin = i < 0, core = p.core, n = 'var(--surface-3)';
+  const strip = [core.primary, core.secondary || n, core.tertiary || n, ...bgsOf(core)].map(c => `<span style="background:${c}"></span>`).join('');
+  const inUse = sameCore(core, state);
+  const when = builtin ? 'Built in' : 'Saved ' + new Date(p.savedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+  const colors = [core.primary, core.secondary, core.tertiary].filter(Boolean).join(' · ');
+  const acts = builtin
+    ? `<button class="btn btn-sm" data-pact="load" data-i="-1" data-fk="pl-b">Load</button>`
+    : `<button class="btn btn-sm" data-pact="load" data-i="${i}" data-fk="pl-${i}">Load</button><button class="btn btn-sm" data-pact="replace" data-i="${i}" data-fk="pr-${i}" title="Overwrite with the current palette">Replace</button><button class="btn btn-sm ${armedDelete === i ? 'danger' : 'btn-ghost'}" data-pact="delete" data-i="${i}" data-fk="pd-${i}">${armedDelete === i ? 'Confirm delete' : 'Delete'}</button>`;
+  return `<div class="preset ${builtin ? 'builtin' : ''}"><div class="preset-top"><span class="preset-title">${esc(p.name)}</span>${inUse ? '<span class="score-chip tone-good">In use</span>' : ''}</div>
+    <div class="preset-strip" aria-hidden="true">${strip}</div>
+    <div class="preset-meta mono">${esc(colors)}</div><div class="preset-meta">${when}${p.gamut === 'srgb' ? ' · sRGB only' : ''}</div>
+    <div class="preset-acts">${acts}</div></div>`;
+}
+function renderPresets() {
+  if (!BUILTIN) BUILTIN = { name: 'OKlume default', core: builtinCore(), gamut: 'p3' };
+  setHTML($('#presetGrid'), presetCard(BUILTIN, -1) + presets.map((p, i) => p ? presetCard(p, i) :
+    `<div class="preset empty"><span>Empty slot ${i + 1}</span><button class="btn btn-sm" data-pact="save" data-i="${i}" data-fk="ps-${i}">Save current here</button></div>`).join(''));
+  const used = presets.filter(Boolean).length;
+  $('#presetHint').textContent = presetStore ? `${used} of 3 slots used. Presets are kept in this browser only.` : 'Your browser is blocking storage, so presets last only until you close this page.';
+}
+function savePresetAt(i, keepName) {
+  const typed = $('#presetName').value.trim();
+  const name = typed || (keepName && presets[i] ? presets[i].name : `Preset ${i + 1}`);
+  presets[i] = { name, savedAt: new Date().toISOString(), core: cloneCore(state), gamut: gam() };
+  savePresets(); $('#presetName').value = ''; renderPresets(); toast(`Saved “${name}”`);
+}
+function bindPresets() {
+  $('#presetForm').addEventListener('submit', e => {
+    e.preventDefault(); const i = presets.findIndex(p => !p);
+    if (i < 0) { toast('All 3 slots are full. Replace or delete a preset first.'); return; }
+    savePresetAt(i, false);
+  });
+  $('#presetGrid').addEventListener('click', e => {
+    const b = e.target.closest('[data-pact]'); if (!b) return; const i = +b.dataset.i, act = b.dataset.pact;
+    if (act === 'save') savePresetAt(i, false);
+    if (act === 'replace') savePresetAt(i, true);
+    if (act === 'load') { const p = i < 0 ? BUILTIN : presets[i]; if (!p) return; commit(() => { state = cloneCore(p.core); if (p.gamut) ui.gamut = p.gamut; }); save(); toast(`Loaded “${p.name}”`); }
+    if (act === 'delete') {
+      if (armedDelete !== i) { armedDelete = i; clearTimeout(armT); armT = setTimeout(() => { armedDelete = null; renderPresets(); }, 4000); renderPresets(); return; }
+      const name = presets[i].name; presets[i] = null; armedDelete = null; savePresets(); renderPresets(); toast(`Deleted “${name}”`);
+    }
+  });
+}
+
+/* ================= SVG export ================= */
+const xesc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
+const HOVER_USE = { 'primary-hover': 'Primary button hover', 'secondary-hover': 'Secondary button hover', 'card-hover-border': 'Card border on hover', 'card-hover-shadow': 'Card shadow on hover' };
+function buildSVG(fmt) {
+  const hexMode = fmt === 'hex';
+  const keys = ui.scope === 'all' ? THEME_KEYS : [ui.theme];
+  const W = 1240, P = 40, GAP = 16, COLS = 3, TW = (W - 2 * P - GAP * (COLS - 1)) / COLS, TH = 104;
+  const SANS = "'General Sans', 'Helvetica Neue', Arial, sans-serif", MONO = "'JetBrains Mono', Menlo, Consolas, monospace";
+  const t = (x, y, txt, size, o = {}) => `<text x="${x}" y="${y}" font-family="${o.mono ? MONO : SANS}" font-size="${size}" font-weight="${o.w || 400}" fill="${o.fill || '#16181d'}"${o.ls ? ` letter-spacing="${o.ls}"` : ''}${o.end ? ' text-anchor="end"' : ''}>${xesc(txt)}</text>`;
+  const out = []; let y = P;
+  out.push(t(P, y + 28, 'OKlume palette', 30, { w: 700 })); y += 54;
+  const slots = SLOTS.filter(s => state[s]).map(s => `${SLOT_SHORT[s]} ${state[s]}`).join(' · ');
+  out.push(t(P, y, `${slots} · ${THEORIES[state.theory].name} · ${gam() === 'p3' ? 'Display P3 with sRGB fallbacks' : 'sRGB only'}`, 13, { fill: '#5b606e' }));
+  y += 20; out.push(t(P, y, `Exported ${new Date().toISOString().slice(0, 10)} · tile colors in ${hexMode ? 'HEX (sRGB)' : 'OKLCH'} · text is editable`, 12, { fill: '#8a8f9c' }));
+  y += 22;
+  keys.forEach(k => {
+    const th = THEMES[k];
+    out.push(`<g id="theme-${th.slug}">`);
+    y += 18; out.push(`<line x1="${P}" x2="${W - P}" y1="${y}" y2="${y}" stroke="#dfe1e6"/>`);
+    y += 38; out.push(t(P, y, `${th.name} theme`, 21, { w: 700 }));
+    out.push(t(W - P, y, `[data-theme="${th.slug}"]`, 12, { mono: true, fill: '#5b606e', end: true }));
+    y += 20; out.push(t(P, y, th.desc, 13, { fill: '#5b606e' }));
+    const items = cssItems(k); let col = 0;
+    items.forEach((x, idx) => {
+      if (x.group) { if (col) { y += TH; col = 0; } y += 28; out.push(t(P, y, x.group.toUpperCase(), 11, { w: 600, fill: '#8a8f9c', ls: 1 })); y += 12; return; }
+      const c = x.c, tx = P + col * (TW + GAP), ty = y;
+      const use = HOVER_USE[x.name] || (c.fallback ? 'Not set · neutral fallback' : USAGE[x.name]);
+      const a = c.alpha, okV = a ? aStr(c.ok, a) : c.ok;
+      const l3 = c.wide ? `sRGB fallback ${a ? aStr(c.okS, a) : c.okS}` : a ? `${hexA(c.hex, a)} · ${Math.round(a * 100)}% opacity` : `${c.hex} · ${hslStr(c.rgb)}`;
+      const l4 = c.wide ? `Display P3 · ${a ? hexA(c.hex, a) : c.hex} · ${use}` : use;
+      out.push(`<g id="${th.slug}--${x.name}">`,
+        `<rect x="${tx}" y="${ty}" width="${TW}" height="${TH - 12}" rx="14" fill="#ffffff" stroke="#e3e5ea"/>`,
+        `<rect x="${tx + 12}" y="${ty + 12}" width="68" height="68" rx="11" fill="${hexMode ? c.hex : c.ok}"${c.alpha ? ` fill-opacity="${c.alpha}"` : ''} stroke="#000000" stroke-opacity="0.12"/>`,
+        t(tx + 94, ty + 30, `--${x.name}`, 14, { mono: true, w: 600 }),
+        t(tx + 94, ty + 48, okV, 12, { mono: true, fill: '#2e323b' }),
+        t(tx + 94, ty + 64, l3, 11, { mono: true, fill: '#5b606e' }),
+        t(tx + 94, ty + 80, l4, 11.5, { fill: '#8a8f9c' }), '</g>');
+      col++; if (col === COLS) { col = 0; y += TH; }
+      if (idx === items.length - 1 && col) { y += TH; col = 0; }
+    });
+    out.push('</g>');
+  });
+  y += P - 12;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${y}" viewBox="0 0 ${W} ${y}">\n<title>OKlume palette tokens</title>\n<rect width="${W}" height="${y}" fill="#f6f7f9"/>\n${out.join('\n')}\n</svg>\n`;
+}
+let dlApi = null;
+try { if (window.claude && typeof window.claude.use === 'function') window.claude.use('downloads').then(d => { dlApi = d; }, () => { }); } catch (e) { }
+function openSvgModal() {
+  const c = PAL[ui.theme].t['primary-v1'];
+  $('#svgSwOk').style.background = c.css; $('#svgSwHex').style.background = c.hex;
+  lastFocus = document.activeElement; $('#svgModal').hidden = false; $('#svgOklch').focus();
+}
+function closeSvgModal() { $('#svgModal').hidden = true; if (lastFocus) lastFocus.focus(); }
+function downloadSVG(fmt) {
+  const svg = buildSVG(fmt), filename = `oklume-tokens-${fmt === 'hex' ? 'hex' : 'oklch'}.svg`;
+  if (dlApi) {
+    dlApi.save({ filename, data: svg }).then(() => toast(`Saved ${filename}`), err => { if (!err || err.code !== 'declined') toast('This view can’t save files. Open the page in a browser to download.'); });
+    return;
+  }
+  try {
+    const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+    const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000); toast(`Downloading ${filename}`);
+  } catch (e) { toast('Download failed. Try again in a different browser.'); }
+}
+
 function setTheme(k) { ui.theme = k; save(); renderAll(); }
 function isMobileLayout() { return window.matchMedia('(max-width:1100px)').matches; }
 
@@ -1631,13 +1826,20 @@ function bind() {
   });
   document.addEventListener('click', e => { const b = e.target.closest('[data-theme-k]'); if (b) setTheme(b.dataset.themeK); });
   $('#tokenPanel').addEventListener('click', e => {
-    const r = e.target.closest('[data-act="reset-theme"]'); if (r) { commit(() => { state.overrides[ui.theme] = {}; }); toast('Theme edits reset'); return; }
+    const r = e.target.closest('[data-act="reset-theme"]'); if (r) { commit(() => { state.overrides[ui.theme] = {}; }); toast('Tuned values reset for this theme'); return; }
     const b = e.target.closest('[data-tok]'); if (!b) return; ui.token = b.dataset.tok; renderAll();
     if (isMobileLayout()) $('#editor').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   $('#fmtSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { ui.fmt = b.dataset.v; save(); renderCSS(); } });
   $('#scopeSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { ui.scope = b.dataset.v; save(); renderCSS(); } });
   $('#hoverTok').addEventListener('change', e => { ui.hover = e.target.checked; renderCSS(); });
+  $('#dlSvg').addEventListener('click', openSvgModal);
+  $('#svgModal').addEventListener('click', e => {
+    if (e.target.id === 'svgModal' || e.target.closest('#svgClose')) { closeSvgModal(); return; }
+    const b = e.target.closest('[data-svgfmt]'); if (!b) return;
+    downloadSVG(b.dataset.svgfmt); $('#svgModal').hidden = true; if (lastFocus) lastFocus.focus();
+  });
+  bindPresets();
   $('#copyCss').addEventListener('click', () => copyText(cssText, `Copied ${ui.fmt === 'oklch' ? 'OKLCH' : ui.fmt.toUpperCase()} CSS`));
   $('#deviceSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { ui.device = b.dataset.v; save(); renderMock(); } });
   $('#mTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { ui.chart = b.dataset.r; drawBars(); } });
@@ -1652,6 +1854,7 @@ function bind() {
   $('#undoBtn').addEventListener('click', undo); $('#redoBtn').addEventListener('click', redo);
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !$('#helpModal').hidden) closeHelp();
+    if (e.key === 'Escape' && !$('#svgModal').hidden) closeSvgModal();
     const t = e.target; if (t.tagName === 'INPUT' && t.type !== 'range' && t.type !== 'checkbox') return;
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); }
     else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); }
